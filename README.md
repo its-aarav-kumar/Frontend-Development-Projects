@@ -13,7 +13,6 @@ This collection contains four frontend projects:
 - Use Live Server where recommended in that project's README.
 - Keep an internet connection for projects that load libraries or API data from CDNs/public APIs.
 
-Each project includes its own HTML, CSS, JavaScript, README, profile photo asset, and an `output` folder.
+Each project includes its own HTML, CSS, JavaScript, README, profile photo asset.
 
-## Screenshots
-The project output screenshots were not included in the uploaded files. Add browser screenshots to each project's `output` folder when available.
+
