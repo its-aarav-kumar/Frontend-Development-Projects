@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>API Integration Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <aside class="sidebar" id="sidebar">
+    <a class="brand">
+      ◈ API <span>Integration Dashboard</span>
+    </a>
+    <p class="label">WORKSPACE</p>
+
+    <nav>
+      <button class="nav active" data-view="users">
+        ♙ Users
+        <b id="userCount">—</b>
+      </button>
+      <button class="nav" data-view="posts">▤ Posts</button>
+      <button class="nav" data-view="todos">☑ Tasks</button>
+    </nav>
+
+    <div class="sidebottom">
+      <div class="api-status">
+        <i id="dot"></i>
+        <span>
+          <b id="apiStatus">Connecting API</b>
+          <small>JSONPlaceholder</small>
+        </span>
+      </div>
+    </div>
+  </aside>
+
+  <main>
+    <header>
+      <button id="menu" class="menu">☰</button>
+      <div>
+        <small>WORKSPACE / <b id="crumb">USERS</b></small>
+        <h1 id="title">Users Directory</h1>
+      </div>
+      <div class="actions">
+        <div class="profile">
+          <img class="profile-avatar" src="assets/praveen-kumar.webp" alt="Praveen Kumar">
+          <span class="profile-info">
+            <small>DEVELOPED BY</small>
+            <b>Praveen Kumar</b>
+          </span>
+        </div>
+        <small id="updated">Waiting for API...</small>
+        <button id="refresh">↻ Refresh Data</button>
+      </div>
+    </header>
+
+    <section class="content">
+      <div class="welcome">
+        <div>
+          <h2>API Integration Dashboard <span>✦</span></h2>
+          <p>Live sample data fetched from a public REST API.</p>
+        </div>
+        <span id="date" class="date"></span>
+      </div>
+
+      <div class="stats">
+        <article>
+          <small>Total Users</small>
+          <strong id="usersTotal">—</strong>
+          <em>Fetched from API</em>
+        </article>
+        <article>
+          <small>Total Posts</small>
+          <strong id="postsTotal">—</strong>
+          <em>Fetched from API</em>
+        </article>
+        <article>
+          <small>Total Tasks</small>
+          <strong id="todosTotal">—</strong>
+          <em>Fetched from API</em>
+        </article>
+        <article>
+          <small>Completed Tasks</small>
+          <strong id="doneTotal">—</strong>
+          <em>Based on API records</em>
+        </article>
+      </div>
+
+      <div class="columns">
+        <section class="panel">
+          <div class="panelhead">
+            <div>
+              <small>API DATA</small>
+              <h3 id="tableTitle">Users Directory</h3>
+            </div>
+            <div class="tools">
+              <select id="filter">
+                <option value="all">All tasks</option>
+                <option value="completed">Completed</option>
+                <option value="pending">Pending</option>
+              </select>
+              <input id="search" placeholder="Search records..." type="search">
+            </div>
+          </div>
+
+          <div class="tablewrap">
+            <table>
+              <thead id="thead"></thead>
+              <tbody id="tbody">
+                <tr>
+                  <td colspan="4" class="loading">Loading API data...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="tablefoot">
+            <span id="count">Loading...</span>
+            <div>
+              <button id="prev" disabled>←</button>
+              <span id="page">1 / 1</span>
+              <button id="next" disabled>→</button>
+            </div>
+          </div>
+        </section>
+
+        <aside class="panel monitor">
+          <div class="panelhead">
+            <div>
+              <small>CONNECTION</small>
+              <h3>API Monitor</h3>
+            </div>
+            <span class="live">● LIVE</span>
+          </div>
+
+          <div class="api-card">
+            <b>⌘ &nbsp; JSONPlaceholder</b>
+            <small>Public REST API · No API key required</small>
+          </div>
+
+          <p class="endlabel">ACTIVE ENDPOINTS</p>
+
+          <div class="endpoint">
+            <code>GET /users</code>
+            <span id="eu">Waiting</span>
+          </div>
+          <div class="endpoint">
+            <code>GET /posts</code>
+            <span id="ep">Waiting</span>
+          </div>
+          <div class="endpoint">
+            <code>GET /todos</code>
+            <span id="et">Waiting</span>
+          </div>
+
+          <div class="info">
+            <b>ⓘ About this project</b>
+            <p>Uses JavaScript Fetch API to request sample data from three REST endpoints. Includes search, filtering, pagination and error handling.</p>
+            <p><b>Developed by: Praveen Kumar</b></p>
+          </div>
+        </aside>
+      </div>
+
+      <footer>
+        <span>© 2026 API Integration Dashboard · Developed by <b class="footer-name">Praveen Kumar</b></span>
+        <span>HTML · CSS · JavaScript</span>
+      </footer>
+    </section>
+  </main>
+
+  <div id="toast" role="status"></div>
+  <script src="script.js?v=12"></script>
+</body>
+
+</html>

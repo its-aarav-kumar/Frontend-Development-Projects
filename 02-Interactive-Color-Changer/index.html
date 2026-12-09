@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Praveen Kumar | Color Changer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="#">
+      <img class="brand-photo" src="assets/praveen-kumar.webp" alt="Praveen Kumar">
+      Praveen <span>Kumar</span>
+    </a>
+    <button id="theme" type="button">☾</button>
+  </header>
+
+  <main>
+    <section class="intro">
+      <p>PLAY WITH COLORS</p>
+      <h1>Find your perfect <span>color.</span></h1>
+      <small>Change the canvas, explore palettes and copy the color code you love.</small>
+    </section>
+
+    <section class="layout">
+      <article class="preview-card">
+        <div class="meta">
+          <b>● LIVE PREVIEW</b>
+          <b>HEX COLOR</b>
+        </div>
+
+        <div id="preview" class="preview">
+          <div>
+            <small>CURRENT BACKGROUND</small>
+            <h2 id="colorName">Electric Violet</h2>
+            <div class="pill">
+              <strong id="hex">#7657F6</strong>
+              <button id="copy" type="button">Copy</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="foot">
+          <span>● Your canvas updates instantly</span>
+          <button id="random" type="button">✦ Surprise me</button>
+        </div>
+      </article>
+
+      <aside class="controls">
+        <p class="eyebrow">COLOR CONTROLS</p>
+        <h3>Make it yours</h3>
+
+        <label for="picker">Choose a custom color</label>
+        <div class="picker-row">
+          <input type="color" id="picker" value="#7657f6">
+          <input id="hexInput" value="#7657F6" maxlength="7" aria-label="HEX code">
+        </div>
+
+        <hr>
+
+        <div class="row">
+          <label>Quick palettes</label>
+          <small>Pick a vibe</small>
+        </div>
+
+        <div class="palettes" id="palettes">
+          <button type="button" data-color="#7657F6" data-name="Electric Violet">
+            <i style="background:#7657F6"></i>Violet
+          </button>
+          <button type="button" data-color="#19B5A5" data-name="Mint Fresh">
+            <i style="background:#19B5A5"></i>Mint
+          </button>
+          <button type="button" data-color="#FF8066" data-name="Coral Pop">
+            <i style="background:#FF8066"></i>Coral
+          </button>
+          <button type="button" data-color="#F4B942" data-name="Golden Hour">
+            <i style="background:#F4B942"></i>Sunshine
+          </button>
+          <button type="button" data-color="#3978E8" data-name="Ocean Blue">
+            <i style="background:#3978E8"></i>Ocean
+          </button>
+          <button type="button" data-color="#D95D9B" data-name="Berry Pink">
+            <i style="background:#D95D9B"></i>Berry
+          </button>
+        </div>
+
+        <hr>
+
+        <div class="row">
+          <label for="brightness">Brightness</label>
+          <b id="brightnessValue">100%</b>
+        </div>
+
+        <input type="range" id="brightness" min="50" max="130" value="100">
+        <div class="range">
+          <small>Dim</small>
+          <small>Bright</small>
+        </div>
+
+        <button class="reset" id="reset" type="button">↺ Reset colors</button>
+      </aside>
+    </section>
+
+    <section class="bottom">
+      <div class="tip">
+        <b>✧ &nbsp;Color tip</b>
+        <p>Use the HEX code in your CSS with <code>background-color: #7657F6;</code></p>
+      </div>
+
+      <div class="history">
+        <div class="row">
+          <div>
+            <p class="eyebrow">YOUR RECENT PICKS</p>
+            <b>Color history</b>
+          </div>
+          <button id="clear" type="button">Clear all</button>
+        </div>
+
+        <div id="historyList" class="history-list">
+          Your selected colors will appear here.
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Built with HTML, CSS & JavaScript
+      <span>Praveen Kumar · 2026</span>
+    </footer>
+  </main>
+
+  <div id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>

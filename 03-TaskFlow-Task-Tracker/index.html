@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskFlow | Task Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <a class="brand" href="#overview">
+        <span class="brand-icon">✓</span>
+        <span>TaskFlow</span>
+      </a>
+
+      <p class="sidebar-label">WORKSPACE</p>
+      <nav class="side-nav" aria-label="Main navigation">
+        <a class="nav-link active" href="#overview" data-view="dashboard">
+          <span class="nav-icon" aria-hidden="true">▦</span>
+          <span>Dashboard</span>
+        </a>
+        <div class="nav-subnav">
+          <a class="nav-sublink" href="#overview" data-view="overview">Overview</a>
+          <a class="nav-sublink" href="#taskBoard" data-view="my-tasks">My Tasks</a>
+          <a class="nav-sublink" href="#activityPage" data-view="activity">Activity</a>
+        </div>
+        <a class="nav-link" href="#projectsPage" data-view="projects">
+          <span class="nav-icon" aria-hidden="true">⚑</span>
+          <span>Projects</span>
+        </a>
+        <a class="nav-link" href="#taskBoard" data-view="tasks">
+          <span class="nav-icon" aria-hidden="true">☷</span>
+          <span>Tasks</span>
+        </a>
+        <a class="nav-link" href="#calendarPage" data-view="calendar">
+          <span class="nav-icon" aria-hidden="true">▣</span>
+          <span>Calendar</span>
+        </a>
+        <a class="nav-link" href="#analyticsPage" data-view="analytics">
+          <span class="nav-icon" aria-hidden="true">▤</span>
+          <span>Analytics</span>
+        </a>
+        <a class="nav-link" href="#teamPage" data-view="team">
+          <span class="nav-icon" aria-hidden="true">♙</span>
+          <span>Team</span>
+        </a>
+        <a class="nav-link" href="#settingsPage" data-view="settings">
+          <span class="nav-icon" aria-hidden="true">⚙</span>
+          <span>Settings</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <span class="storage-indicator" aria-hidden="true"></span>
+        <div>
+          <strong>Local workspace</strong>
+          <small>Saved in this browser</small>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <label class="search-wrap">
+          <span aria-hidden="true">⌕</span>
+          <input id="searchInput" type="search" placeholder="Search tasks or projects..." aria-label="Search tasks or projects">
+        </label>
+        <button id="createTaskButton" class="primary-button" type="button">
+          <span aria-hidden="true">＋</span> Create new task
+        </button>
+        <div class="account-chip">
+          <img class="account-avatar" src="assets/praveen-kumar.webp" alt="Praveen Kumar">
+          <span class="account-copy">
+            <strong>Praveen Kumar</strong>
+            <small>PROJECT DEVELOPER</small>
+          </span>
+        </div>
+      </header>
+
+      <section id="overview" class="overview" aria-labelledby="pageTitle" data-page-part>
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">TASK MANAGEMENT</p>
+            <h1 id="pageTitle">My Tasks</h1>
+            <p class="subtitle">Plan, prioritize, and keep your work moving.</p>
+          </div>
+          <span id="taskSummary" class="summary-chip" aria-live="polite">0 tasks pending</span>
+        </div>
+
+        <div class="stats" aria-label="Task summary">
+          <article class="stat-card">
+            <span>Total tasks</span>
+            <strong id="totalCount">0</strong>
+          </article>
+          <article class="stat-card">
+            <span>In progress</span>
+            <strong id="progressCount">0</strong>
+          </article>
+          <article class="stat-card">
+            <span>Completed</span>
+            <strong id="completedCount">0</strong>
+          </article>
+          <article class="stat-card">
+            <span>Overdue</span>
+            <strong id="overdueCount">0</strong>
+          </article>
+        </div>
+      </section>
+
+      <section id="taskBoard" class="board-section" aria-labelledby="boardTitle" data-page-part>
+        <div class="board-toolbar">
+          <div class="board-title">
+            <div>
+              <h2 id="boardTitle">Task board</h2>
+              <p>Track every task from start to finish.</p>
+            </div>
+            <span id="boardTaskCount" class="board-total">0 tasks</span>
+          </div>
+          <div class="filters" role="group" aria-label="Filter tasks">
+            <label>
+              <span class="sr-only">Filter by project</span>
+              <select id="projectFilter" aria-label="Filter by project">
+                <option value="all">All projects</option>
+              </select>
+            </label>
+            <label>
+              <span class="sr-only">Filter by priority</span>
+              <select id="priorityFilter" aria-label="Filter by priority">
+                <option value="all">All priorities</option>
+                <option value="high">High priority</option>
+                <option value="medium">Medium priority</option>
+                <option value="low">Low priority</option>
+              </select>
+            </label>
+            <button id="clearCompleted" class="secondary-button" type="button">Clear completed</button>
+          </div>
+        </div>
+
+        <div class="board" aria-label="Tasks by status">
+          <section class="board-column" data-status="todo" aria-labelledby="todoHeading">
+            <header class="column-heading">
+              <h3 id="todoHeading"><span class="status-dot todo-dot"></span> To Do</h3>
+              <span id="count-todo" class="column-count">0</span>
+            </header>
+            <div id="column-todo" class="column-cards"></div>
+          </section>
+
+          <section class="board-column" data-status="in-progress" aria-labelledby="progressHeading">
+            <header class="column-heading">
+              <h3 id="progressHeading"><span class="status-dot progress-dot"></span> In Progress</h3>
+              <span id="count-in-progress" class="column-count">0</span>
+            </header>
+            <div id="column-in-progress" class="column-cards"></div>
+          </section>
+
+          <section class="board-column" data-status="completed" aria-labelledby="completedHeading">
+            <header class="column-heading">
+              <h3 id="completedHeading"><span class="status-dot completed-dot"></span> Completed</h3>
+              <span id="count-completed" class="column-count">0</span>
+            </header>
+            <div id="column-completed" class="column-cards"></div>
+          </section>
+
+          <section class="board-column" data-status="overdue" aria-labelledby="overdueHeading">
+            <header class="column-heading">
+              <h3 id="overdueHeading"><span class="status-dot overdue-dot"></span> Overdue</h3>
+              <span id="count-overdue" class="column-count">0</span>
+            </header>
+            <div id="column-overdue" class="column-cards"></div>
+          </section>
+        </div>
+      </section>
+
+      <section id="activityPage" class="content-page" data-page="activity" hidden>
+        <header class="content-page-heading">
+          <p class="eyebrow">WORKSPACE</p>
+          <h1>Activity</h1>
+          <p class="subtitle">Recent changes across your tasks.</p>
+        </header>
+        <div id="activityList" class="activity-list"></div>
+      </section>
+
+      <section id="projectsPage" class="content-page" data-page="projects" hidden>
+        <header class="content-page-heading">
+          <p class="eyebrow">WORKSPACE</p>
+          <h1>Projects</h1>
+          <p class="subtitle">Projects are collected from the tasks you create.</p>
+        </header>
+        <div id="projectsGrid" class="projects-grid"></div>
+      </section>
+
+      <section id="calendarPage" class="content-page" data-page="calendar" hidden>
+        <header class="content-page-heading">
+          <p class="eyebrow">WORKSPACE</p>
+          <h1>Calendar</h1>
+          <p class="subtitle">Tasks with due dates, ordered by deadline.</p>
+        </header>
+        <div id="calendarList" class="calendar-list"></div>
+      </section>
+
+      <section id="analyticsPage" class="content-page" data-page="analytics" hidden>
+        <header class="content-page-heading">
+          <p class="eyebrow">WORKSPACE</p>
+          <h1>Analytics</h1>
+          <p class="subtitle">A quick breakdown of your task workload.</p>
+        </header>
+        <div id="analyticsGrid" class="analytics-grid"></div>
+      </section>
+
+      <section id="teamPage" class="content-page" data-page="team" hidden>
+        <header class="content-page-heading">
+          <p class="eyebrow">WORKSPACE</p>
+          <h1>Team</h1>
+          <p class="subtitle">This TaskFlow workspace is stored locally in this browser.</p>
+        </header>
+        <article class="info-card">
+          <img class="account-avatar" src="assets/praveen-kumar.webp" alt="Praveen Kumar">
+          <div>
+            <h2>Praveen Kumar</h2>
+            <p>Workspace owner</p>
+          </div>
+        </article>
+        <p class="page-note">Team sharing needs a server and user accounts, which this HTML/CSS/JavaScript project does not use.</p>
+      </section>
+
+      <section id="settingsPage" class="content-page" data-page="settings" hidden>
+        <header class="content-page-heading">
+          <p class="eyebrow">WORKSPACE</p>
+          <h1>Settings</h1>
+          <p class="subtitle">Manage the task data saved in this browser.</p>
+        </header>
+        <article class="settings-card">
+          <div>
+            <h2>Export tasks</h2>
+            <p>Download a JSON backup of your tasks.</p>
+          </div>
+          <button id="exportTasksButton" class="primary-button" type="button">Export JSON</button>
+        </article>
+        <p class="page-note">Task data stays in this browser using Local Storage.</p>
+      </section>
+
+      <footer class="footer-note">
+        <span>Made with HTML, CSS &amp; JavaScript</span>
+        <span class="footer-author">Made by Praveen Kumar</span>
+      </footer>
+    </main>
+  </div>
+
+  <dialog id="taskDialog" class="task-dialog" aria-labelledby="dialogTitle">
+    <form id="taskForm" class="dialog-form" novalidate>
+      <header class="dialog-header">
+        <div>
+          <p class="eyebrow">TASK DETAILS</p>
+          <h2 id="dialogTitle">Create a task</h2>
+        </div>
+        <button id="closeDialog" class="close-button" type="button" aria-label="Close dialog">×</button>
+      </header>
+
+      <label class="field-label" for="taskInput">Task title</label>
+      <input id="taskInput" class="form-control" type="text" placeholder="What needs to be done?" maxlength="100" required aria-describedby="taskError">
+
+      <label class="field-label" for="projectInput">Project</label>
+      <input id="projectInput" class="form-control" type="text" placeholder="e.g. Website redesign" maxlength="60">
+
+      <div class="form-row">
+        <div>
+          <label class="field-label" for="dueDate">Due date</label>
+          <input id="dueDate" class="form-control" type="date">
+        </div>
+        <div>
+          <label class="field-label" for="priorityInput">Priority</label>
+          <select id="priorityInput" class="form-control">
+            <option value="high">High</option>
+            <option value="medium" selected>Medium</option>
+            <option value="low">Low</option>
+          </select>
+        </div>
+      </div>
+
+      <label class="field-label" for="statusInput">Status</label>
+      <select id="statusInput" class="form-control">
+        <option value="todo">To Do</option>
+        <option value="in-progress">In Progress</option>
+        <option value="completed">Completed</option>
+        <option value="overdue">Overdue</option>
+      </select>
+
+      <p id="taskError" class="task-error" role="alert" hidden>Please enter a task title.</p>
+      <div class="dialog-actions">
+        <button id="cancelDialog" class="secondary-button" type="button">Cancel</button>
+        <button id="saveTaskButton" class="primary-button" type="submit">Create task</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AdminPro | Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#"><span class="brand-mark"><i class="bi bi-grid-1x2-fill"></i></span><span>Admin<span class="brand-light">Pro</span></span></a>
+      <div class="menu-label">MAIN MENU</div>
+      <nav class="nav flex-column">
+        <a class="nav-link active" href="#overview"><i class="bi bi-speedometer2"></i><span>Overview</span></a>
+        <a class="nav-link" href="#analytics"><i class="bi bi-bar-chart-line"></i><span>Analytics</span></a>
+        <a class="nav-link" href="#orders"><i class="bi bi-cart3"></i><span>Orders</span><span class="nav-count">8</span></a>
+        <a class="nav-link" href="#customers"><i class="bi bi-people"></i><span>Customers</span></a>
+        <a class="nav-link" href="#products"><i class="bi bi-box-seam"></i><span>Products</span></a>
+      </nav>
+      <div class="menu-label mt-4">PREFERENCES</div>
+      <nav class="nav flex-column">
+        <a class="nav-link" href="#settings"><i class="bi bi-gear"></i><span>Settings</span></a>
+        <a class="nav-link" href="#help"><i class="bi bi-question-circle"></i><span>Help Center</span></a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="upgrade-card">
+          <div class="upgrade-icon"><i class="bi bi-stars"></i></div>
+          <h6>Upgrade your plan</h6>
+          <p>Get more insights with advanced reports.</p>
+          <button class="btn btn-light btn-sm w-100" id="upgradeBtn">Explore plans</button>
+        </div>
+        <div class="profile-mini">
+          <img class="avatar profile-photo" src="assets/praveen-kumar.webp" alt="Praveen Kumar">
+          <div class="profile-text"><strong>Praveen Kumar</strong><small>Project Developer</small></div>
+          <i class="bi bi-three-dots"></i>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="d-flex align-items-center gap-3">
+          <button class="icon-btn d-lg-none" id="sidebarToggle" aria-label="Toggle navigation"><i class="bi bi-list"></i></button>
+          <div><p class="eyebrow mb-1">WELCOME BACK</p><h1 class="page-title">Dashboard overview</h1></div>
+        </div>
+        <div class="topbar-actions">
+          <div class="search-wrap d-none d-md-flex"><i class="bi bi-search"></i><input id="globalSearch" type="search" placeholder="Search anything..."></div>
+          <button class="icon-btn notification-btn" aria-label="Notifications" id="notificationBtn"><i class="bi bi-bell"></i><span></span></button>
+          <img class="top-avatar top-avatar-photo" src="assets/praveen-kumar.webp" alt="Praveen Kumar">
+        </div>
+      </header>
+
+      <section class="content-area" id="overview">
+        <div class="welcome-row">
+          <div><h2>Good evening, Praveen <span>👋</span></h2><p>Here’s what’s happening with your store today.</p></div>
+          <button class="btn btn-primary-custom" id="downloadReport"><i class="bi bi-download me-2"></i>Download report</button>
+        </div>
+
+        <div class="row g-3 stats-grid">
+          <div class="col-12 col-sm-6 col-xl-3"><div class="stat-card"><div class="stat-top"><span>Total Revenue</span><span class="stat-icon purple"><i class="bi bi-currency-rupee"></i></span></div><h3>₹2,45,890</h3><div class="stat-foot"><span class="trend positive"><i class="bi bi-arrow-up-right"></i> 12.8%</span><span>vs last month</span></div></div></div>
+          <div class="col-12 col-sm-6 col-xl-3"><div class="stat-card"><div class="stat-top"><span>Total Orders</span><span class="stat-icon blue"><i class="bi bi-bag-check"></i></span></div><h3>1,248</h3><div class="stat-foot"><span class="trend positive"><i class="bi bi-arrow-up-right"></i> 8.2%</span><span>vs last month</span></div></div></div>
+          <div class="col-12 col-sm-6 col-xl-3"><div class="stat-card"><div class="stat-top"><span>Customers</span><span class="stat-icon orange"><i class="bi bi-people"></i></span></div><h3>8,549</h3><div class="stat-foot"><span class="trend positive"><i class="bi bi-arrow-up-right"></i> 5.4%</span><span>vs last month</span></div></div></div>
+          <div class="col-12 col-sm-6 col-xl-3"><div class="stat-card"><div class="stat-top"><span>Conversion Rate</span><span class="stat-icon green"><i class="bi bi-graph-up-arrow"></i></span></div><h3>3.64%</h3><div class="stat-foot"><span class="trend negative"><i class="bi bi-arrow-down-right"></i> 1.2%</span><span>vs last month</span></div></div></div>
+        </div>
+
+        <div class="row g-3 mt-1" id="analytics">
+          <div class="col-12 col-xl-8"><div class="panel h-100"><div class="panel-heading"><div><h5>Revenue analytics</h5><p>Revenue performance over the last 7 months</p></div><select class="form-select form-select-sm period-select" id="chartPeriod" aria-label="Select chart period"><option>Last 7 months</option><option>Last 30 days</option><option>This year</option></select></div><div class="chart-wrap"><canvas id="revenueChart" aria-label="Revenue chart" role="img"></canvas></div></div></div>
+          <div class="col-12 col-xl-4"><div class="panel h-100"><div class="panel-heading"><div><h5>Sales by channel</h5><p>Where your sales come from</p></div><button class="dots-btn" aria-label="More options"><i class="bi bi-three-dots"></i></button></div><div class="donut-wrap"><canvas id="channelChart" aria-label="Sales by channel chart" role="img"></canvas><div class="donut-center"><strong>1,248</strong><small>Total sales</small></div></div><div class="channel-legend"><div><span class="legend-dot dot-purple"></span>Website <strong>52%</strong></div><div><span class="legend-dot dot-blue"></span>Mobile app <strong>31%</strong></div><div><span class="legend-dot dot-orange"></span>Marketplace <strong>17%</strong></div></div></div></div>
+        </div>
+
+        <div class="row g-3 mt-1">
+          <div class="col-12 col-xl-8" id="orders"><div class="panel"><div class="panel-heading"><div><h5>Recent orders</h5><p>You have 8 new orders this week</p></div><a class="text-link" href="#orders">View all <i class="bi bi-arrow-right"></i></a></div>
+            <div class="table-responsive"><table class="table orders-table align-middle mb-0" id="ordersTable"><thead><tr><th>ORDER ID</th><th>CUSTOMER</th><th>DATE</th><th>AMOUNT</th><th>STATUS</th></tr></thead><tbody>
+              <tr><td class="order-id">#ORD-7841</td><td><div class="customer-cell"><div class="avatar avatar-pink">AS</div><span>Ananya Sharma</span></div></td><td>08 Dec 2026</td><td>₹4,850</td><td><span class="status paid">Completed</span></td></tr>
+              <tr><td class="order-id">#ORD-7840</td><td><div class="customer-cell"><div class="avatar avatar-blue">RK</div><span>Rahul Kumar</span></div></td><td>08 Dec 2026</td><td>₹2,200</td><td><span class="status pending">Pending</span></td></tr>
+              <tr><td class="order-id">#ORD-7839</td><td><div class="customer-cell"><div class="avatar avatar-green">PM</div><span>Priya Mehta</span></div></td><td>07 Dec 2026</td><td>₹7,600</td><td><span class="status paid">Completed</span></td></tr>
+              <tr><td class="order-id">#ORD-7838</td><td><div class="customer-cell"><div class="avatar avatar-orange">AV</div><span>Arjun Verma</span></div></td><td>07 Dec 2026</td><td>₹1,450</td><td><span class="status cancelled">Cancelled</span></td></tr>
+              <tr><td class="order-id">#ORD-7837</td><td><div class="customer-cell"><div class="avatar avatar-purple">NK</div><span>Neha Kapoor</span></div></td><td>06 Dec 2026</td><td>₹3,990</td><td><span class="status paid">Completed</span></td></tr>
+            </tbody></table><div class="empty-state d-none" id="emptyState">No matching orders found.</div></div>
+          </div></div>
+          <div class="col-12 col-xl-4" id="customers"><div class="panel"><div class="panel-heading"><div><h5>Top customers</h5><p>Your most valuable customers</p></div><a class="text-link" href="#customers">See all</a></div>
+            <div class="customer-list">
+              <div class="top-customer"><div class="avatar avatar-pink">AS</div><div class="customer-info"><strong>Ananya Sharma</strong><small>24 orders</small></div><b>₹24,500</b></div>
+              <div class="top-customer"><div class="avatar avatar-blue">RK</div><div class="customer-info"><strong>Rahul Kumar</strong><small>19 orders</small></div><b>₹18,200</b></div>
+              <div class="top-customer"><div class="avatar avatar-green">PM</div><div class="customer-info"><strong>Priya Mehta</strong><small>16 orders</small></div><b>₹15,750</b></div>
+              <div class="top-customer"><div class="avatar avatar-orange">AV</div><div class="customer-info"><strong>Arjun Verma</strong><small>12 orders</small></div><b>₹12,400</b></div>
+            </div>
+          </div></div>
+        </div>
+        <footer class="footer"><span>© 2026 AdminPro Dashboard</span><span>Built with Bootstrap 5 <i class="bi bi-heart-fill"></i></span></footer>
+      </section>
+    </main>
+  </div>
+  <div class="toast-container position-fixed bottom-0 end-0 p-3"><div id="appToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true"><div class="toast-header"><i class="bi bi-check-circle-fill text-success me-2"></i><strong class="me-auto">AdminPro</strong><small>Just now</small><button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button></div><div class="toast-body" id="toastMessage">Action completed.</div></div></div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
